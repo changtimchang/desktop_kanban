@@ -6,6 +6,7 @@ pub struct Task {
     pub id: String,
     pub title: String,
     pub status: String,
+    pub position: i32,
 }
 
 pub async fn init_db() -> Result<SqlitePool, sqlx::Error> {
@@ -22,7 +23,8 @@ pub async fn init_db() -> Result<SqlitePool, sqlx::Error> {
         "CREATE TABLE IF NOT EXISTS tasks (
             id TEXT PRIMARY KEY,
             title TEXT NOT NULL,
-            status TEXT NOT NULL
+            status TEXT NOT NULL,
+            position INTEGER DEFAULT 0 -- 🔢 순서 저장을 위한 컬럼 추가!
         );",
     )
     .execute(&pool)
